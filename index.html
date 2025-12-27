@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Finance Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>💰 Finance Manager</h1>
+    </header>
+
+    <nav class="tabs">
+      <button onclick="showTab('dashboard')">Dashboard</button>
+      <button onclick="showTab('transactions')">Transactions</button>
+      <button onclick="showTab('add')">➕ Add Transaction</button>
+      <button onclick="showTab('settlements')">Settlements</button>
+      <button onclick="showTab('settings')">Settings</button>
+    </nav>
+
+    <main>
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="tab active">
+        <h2>Dashboard</h2>
+
+        <div class="dashboard-grid">
+          <div class="chart-box">
+            <h3>Category-wise Spending</h3>
+            <canvas id="categoryChart"></canvas>
+
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="categoryTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="chart-box">
+            <h3>Person-wise Spending</h3>
+            <canvas id="personChart"></canvas>
+
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Person</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="personTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRANSACTIONS -->
+      <section id="transactions" class="tab">
+        <div class="transaction-header">
+          <h2>Transactions</h2>
+          <button onclick="exportTransactions()">⬇ Export CSV</button>
+        </div>
+
+        <table class="transaction-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Split</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="transactionTableBody"></tbody>
+        </table>
+      </section>
+
+      <!-- ADD TRANSACTION -->
+      <section id="add" class="tab">
+        <h2>Add / Edit Transaction</h2>
+
+        <form id="expenseForm">
+          <input type="number" id="amount" placeholder="Amount" required />
+          <input type="date" id="date" required />
+
+          <select id="category"></select>
+
+          <label>Split Type</label>
+          <select id="splitType" onchange="renderSplitUI()">
+            <option value="equal">Equal</option>
+            <option value="unequal">Unequal</option>
+          </select>
+
+          <div id="splitContainer"></div>
+
+          <button type="submit">Save Transaction</button>
+        </form>
+      </section>
+
+      <!-- SETTLEMENTS -->
+      <section id="settlements" class="tab">
+        <h2>Who Owes Whom</h2>
+        <ul id="balanceList"></ul>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="settings" class="tab">
+        <h2>Settings</h2>
+
+        <h3>Categories</h3>
+        <input id="newCategory" placeholder="New Category" />
+        <button onclick="addCategory()">Add</button>
+        <ul id="categoryList"></ul>
+
+        <h3>People</h3>
+        <input id="newPerson" placeholder="Person Name" />
+        <button onclick="addPerson()">Add</button>
+        <ul id="peopleList"></ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
